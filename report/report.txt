@@ -1,0 +1,56 @@
+# Findings and Recommendations :-
+
+1. Project :- Retail Sales SQL Analysis (MySQL)
+2. Data :- 1,997 transactions, 2022-01-01 to 2023-12-31, 155 customers, 3 categories
+3. Overall :- Revenue 911,720 | Profit 423,463 | Profit margin 46.4%
+
+
+# Summary :-
+
+1. Most of our sales happen in the last part of the year. September to December brings in about 60% of the year's revenue in 2022 and 55% in 2023. 
+2. Overall sales barely changed between the two years. We made 452,825 in 2022 and 458,895 in 2023, which is only 1.3% more. Profit grew a little faster, by 4.1%.
+3. A small group of customers matters a lot. Our 16 best customers (the top 10%) bring in 35% of the profit. 
+   At the other end, 62 customers, about 40% of everyone, haven't bought in a while, so it is worth reaching out to win them back.
+
+
+
+# Findings and recommendations :-
+
+ 
+|           Area                    |                                                                                            Finding (with numbers)                                                                                                    |           Evidence      |                                                  Recommendation                                            |         
+          
+1. Category Revenue       |          The three categories are close  : Electronics 313,810 (34.42 %),   Clothing 311,070 (34.12 %), Beauty 286,840 (31.46 %)                |          Q9 , Q24       |    Look for growth in Beauty, which trails Electronics  by about 8.6%  .  |
+                                                                                                                                                           .
+
+2.  Category profit         |  Clothing earns the most profit (143,949), even though Electronics has the most  revenue. Beauty has the best margin (47.9%) and        |          Q12 , Q20     |   Review Electronics pricing and costs, since it sells the  most but keeps the least of each sale. |
+                                                                                                                       Electronics the lowest (45.3%)                                                        
+
+3.      Seasonality             |  Q4 is the strongest quarter (210,030 in 2022 and 184,160 in 2023), and Q1 is the weakest (63,250 and 69,490). Sales jump in            |   Q16, Q30 ,Q38   |    Build stock and staffing plans around September to  December.  |
+                                                                                           September (+191.4 % in 2022,  +138.9 % in 2023)                                                                                       
+
+4. Margin in peak season |      Q4 profit margin is about 37% in both years, against about 58% in Q1. The peak season sells more but earns less on each sale.         |            Q38             |  Find out why peak-season margins fall (discounts or higher costs) and protect them . |
+
+5.          Weekday             |            Sunday has the highest revenue (153,800) and Tuesday the lowest (103,395) .                                                                                     |        Q17,  Q35       |   Run promotions or discount offers on Tuesday, and keep Sunday and Monday fully staffed |
+
+6.      Time of day             |  Evening (after 17:00) brings 62.8% of revenue (572,420 from 1,275 orders). The busiest hour is 19:00 (232 orders, 109,460). The      |         Q18 ,  Q35     |   Put the most staff on duty in the evening .  |
+                                                                                         afternoon is weakest at 8.7% of revenue. 
+
+7.   Top customers           |  The top customer (ID 3) made 76 orders worth 38,440 and 23,366.05 profit. The top 10% of customers (16) bring 35.3% of all profit |       Q19 , Q36      |   Start a loyalty or VIP program for this group  .  |
+
+8.    Customer base          | Customers are loyal : the average is 12.9 orders each and nobody bought only once. 128 of 155 customers have bought from all 3            |             Q25          |   Growth must come from higher spend per customer and from new customers  |
+
+9.         Gender                  |    Women bring slightly more profit (217,782 vs 205,681), while men spend slightly more per sale (465.8 vs 447.6)                                      |               Q            |  The difference is small . Keep balance |
+
+10.        Age                       |   Customers aged 35-49 and 50+ bring the most revenue (about 282,135 and 282,845 )  Under 25 brings the least (149,160).                   |            Q14           |  Focus more campaigns on the 35+ groups, and test an offer or discount to grow the under-25 group. |
+
+11.    Best group per         |  The top profit group is women aged 35-49 in Beauty (26,226) and in Clothing (25,967), and women aged 50+ in Electronics (30,037)     |            Q37          |   Target category campaigns at these groups  |
+           category
+
+
+#  Data notes  :- 
+
+1. 3 rows with missing price, quantity, cost and total were removed, leaving 1,997 rows.
+2. `gender` was standardized (`M` to `Male`, `F` to `Female`) and the column `quantiy` was renamed to `quantity`.
+3. Profit is `total_sale - cogs * quantity`, because `cogs` is a per-unit cost (it ranges from 25% to 125% of the unit price).
+4. Margin differences between the categories are small, so treat the category rankings as indicators, not strong gaps.
+
